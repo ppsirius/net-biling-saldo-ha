@@ -1,0 +1,76 @@
+{
+  "title": "Polish Net Billing Saldo",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure an unofficial RCEm estimate",
+        "description": "The bundled 2026 PGE G12 figures are only editable examples. Confirm every rate against your invoice. The estimate is not an account statement.",
+        "data": {
+          "import_sensor": "Cumulative grid import energy sensor",
+          "export_sensor": "Cumulative grid export energy sensor",
+          "day_import_sensor": "Optional cumulative day-zone import sensor",
+          "night_import_sensor": "Optional cumulative night-zone import sensor",
+          "initial_balance": "Last invoice-confirmed deposit (PLN)",
+          "balance_date": "Invoice checkpoint date",
+          "day_energy_price": "Gross active-energy price — day (PLN/kWh)",
+          "night_energy_price": "Gross active-energy price — night (PLN/kWh)",
+          "day_distribution_price": "Variable distribution — day (PLN/kWh)",
+          "night_distribution_price": "Variable distribution — night (PLN/kWh)",
+          "other_variable_price": "Other non-offsettable variable charges (PLN/kWh)",
+          "monthly_fixed_cost": "Non-offsettable fixed charges (PLN/month)",
+          "day_share": "Estimated share of imported energy in day zone",
+          "annual_import_kwh": "Expected annual grid import (kWh)",
+          "annual_export_kwh": "Expected annual grid export (kWh)",
+          "confirm_rcem": "My account uses monthly RCEm settlement",
+          "confirm_tariff": "I checked the tariff values against my invoice"
+        }
+      }
+    },
+    "error": {
+      "same_sensor": "Import and export must use different sensors",
+      "both_zone_sensors_required": "Provide both day and night zone sensors, or neither",
+      "rcem_required": "Version 0.1 supports RCEm accounts only",
+      "tariff_confirmation_required": "Confirm the rates against your contract or invoice"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update tariff assumptions",
+        "description": "Check all values against the current invoice. Changes affect new calculations after reload.",
+        "data": {
+          "day_energy_price": "Gross active-energy price — day (PLN/kWh)",
+          "night_energy_price": "Gross active-energy price — night (PLN/kWh)",
+          "day_distribution_price": "Variable distribution — day (PLN/kWh)",
+          "night_distribution_price": "Variable distribution — night (PLN/kWh)",
+          "other_variable_price": "Other non-offsettable variable charges (PLN/kWh)",
+          "monthly_fixed_cost": "Non-offsettable fixed charges (PLN/month)",
+          "day_share": "Estimated day-zone import share"
+          ,"annual_import_kwh": "Expected annual grid import (kWh)"
+          ,"annual_export_kwh": "Expected annual grid export (kWh)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {"name": "Estimated available deposit"},
+      "pending_export": {"name": "Pending export value"},
+      "projected_balance": {"name": "Projected deposit including pending export"},
+      "invoice_due": {"name": "Predicted cash invoice"},
+      "covered": {"name": "Active energy covered by deposit"},
+      "day_kwh": {"name": "Purchasable day energy"},
+      "night_kwh": {"name": "Purchasable night energy"},
+      "profiled_kwh": {"name": "Purchasable energy using profile"},
+      "day_cash_per_kwh": {"name": "Cash charges per day kWh"},
+      "night_cash_per_kwh": {"name": "Cash charges per night kWh"},
+      "quality": {"name": "Estimate quality"}
+      ,"forecast_base_balance": {"name": "12-month base deposit"}
+      ,"forecast_pessimistic_balance": {"name": "12-month pessimistic deposit"}
+      ,"forecast_optimistic_balance": {"name": "12-month optimistic deposit"}
+      ,"forecast_base_cash": {"name": "12-month predicted cash cost"}
+      ,"forecast_zero_date": {"name": "Predicted deposit exhaustion date"}
+      ,"forecast_expired": {"name": "Deposit predicted to expire"}
+    }
+  }
+}

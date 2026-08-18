@@ -1,0 +1,76 @@
+{
+  "title": "Saldo net-billing",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja nieoficjalnej estymacji RCEm",
+        "description": "Wbudowane stawki PGE G12 na 2026 r. są wyłącznie edytowalnym przykładem. Porównaj każdą stawkę z fakturą. Wynik nie jest oficjalnym saldem konta.",
+        "data": {
+          "import_sensor": "Licznik energii pobranej z sieci",
+          "export_sensor": "Licznik energii oddanej do sieci",
+          "day_import_sensor": "Opcjonalny licznik poboru w strefie dziennej",
+          "night_import_sensor": "Opcjonalny licznik poboru w strefie nocnej",
+          "initial_balance": "Depozyt potwierdzony ostatnią fakturą (zł)",
+          "balance_date": "Data punktu kontrolnego z faktury",
+          "day_energy_price": "Cena brutto energii czynnej — dzień (zł/kWh)",
+          "night_energy_price": "Cena brutto energii czynnej — noc (zł/kWh)",
+          "day_distribution_price": "Dystrybucja zmienna — dzień (zł/kWh)",
+          "night_distribution_price": "Dystrybucja zmienna — noc (zł/kWh)",
+          "other_variable_price": "Pozostałe opłaty zmienne niepokrywane z salda (zł/kWh)",
+          "monthly_fixed_cost": "Opłaty stałe niepokrywane z salda (zł/miesiąc)",
+          "day_share": "Szacowany udział poboru w strefie dziennej",
+          "annual_import_kwh": "Przewidywany roczny pobór z sieci (kWh)",
+          "annual_export_kwh": "Przewidywane roczne oddanie do sieci (kWh)",
+          "confirm_rcem": "Moje konto jest rozliczane według miesięcznego RCEm",
+          "confirm_tariff": "Stawki zostały sprawdzone z moją fakturą"
+        }
+      }
+    },
+    "error": {
+      "same_sensor": "Pobór i oddawanie muszą używać różnych czujników",
+      "both_zone_sensors_required": "Podaj oba liczniki strefowe — dzienny i nocny — albo nie podawaj żadnego",
+      "rcem_required": "Wersja 0.1 obsługuje wyłącznie rozliczenie RCEm",
+      "tariff_confirmation_required": "Potwierdź stawki na podstawie umowy lub faktury"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aktualizacja założeń taryfy",
+        "description": "Porównaj wszystkie wartości z aktualną fakturą. Zmiany zostaną użyte po przeładowaniu integracji.",
+        "data": {
+          "day_energy_price": "Cena brutto energii czynnej — dzień (zł/kWh)",
+          "night_energy_price": "Cena brutto energii czynnej — noc (zł/kWh)",
+          "day_distribution_price": "Dystrybucja zmienna — dzień (zł/kWh)",
+          "night_distribution_price": "Dystrybucja zmienna — noc (zł/kWh)",
+          "other_variable_price": "Pozostałe opłaty zmienne niepokrywane z salda (zł/kWh)",
+          "monthly_fixed_cost": "Opłaty stałe niepokrywane z salda (zł/miesiąc)",
+          "day_share": "Szacowany udział poboru w strefie dziennej"
+          ,"annual_import_kwh": "Przewidywany roczny pobór z sieci (kWh)"
+          ,"annual_export_kwh": "Przewidywane roczne oddanie do sieci (kWh)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {"name": "Szacowany dostępny depozyt"},
+      "pending_export": {"name": "Oczekująca wartość energii oddanej"},
+      "projected_balance": {"name": "Prognozowany depozyt z oczekującym eksportem"},
+      "invoice_due": {"name": "Prognozowana faktura do zapłaty"},
+      "covered": {"name": "Energia czynna pokryta z depozytu"},
+      "day_kwh": {"name": "Dostępna energia dzienna"},
+      "night_kwh": {"name": "Dostępna energia nocna"},
+      "profiled_kwh": {"name": "Dostępna energia według profilu"},
+      "day_cash_per_kwh": {"name": "Opłaty gotówkowe za dzienną kWh"},
+      "night_cash_per_kwh": {"name": "Opłaty gotówkowe za nocną kWh"},
+      "quality": {"name": "Jakość estymacji"}
+      ,"forecast_base_balance": {"name": "Depozyt za 12 miesięcy — bazowy"}
+      ,"forecast_pessimistic_balance": {"name": "Depozyt za 12 miesięcy — pesymistyczny"}
+      ,"forecast_optimistic_balance": {"name": "Depozyt za 12 miesięcy — optymistyczny"}
+      ,"forecast_base_cash": {"name": "Prognozowany koszt gotówkowy za 12 miesięcy"}
+      ,"forecast_zero_date": {"name": "Przewidywana data wyczerpania depozytu"}
+      ,"forecast_expired": {"name": "Depozyt przewidywany do wygaśnięcia"}
+    }
+  }
+}

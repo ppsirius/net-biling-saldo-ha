@@ -1,0 +1,25 @@
+record_invoice:
+  name: Record invoice checkpoint
+  description: Reconcile the estimate with a confirmed prosumer deposit from a new invoice.
+  fields:
+    config_entry_id:
+      name: Configuration entry ID
+      required: true
+      selector:
+        text:
+    balance:
+      name: Confirmed deposit
+      description: Prosumer deposit from the invoice, not the whole invoice balance.
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: 0.01
+          mode: box
+          unit_of_measurement: PLN
+    invoice_date:
+      name: Invoice checkpoint date
+      required: true
+      selector:
+        date:
